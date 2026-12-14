@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Module>
+  <Name value="Example"/>
+  <Id value="Example"/>
+  <Version value="v1.0.0"/>
+  <SingleplayerModule value="true"/>
+  <DependedModules>
+    <DependedModule Id="Native"/>
+  </DependedModules>
+  <Xmls>
+    <XmlNode><XmlName id="Items" path="items"/></XmlNode>
+  </Xmls>
+</Module>

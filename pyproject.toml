@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bannerlord-mod-check"
+description = "Checks Mount & Blade II: Bannerlord modules for packaging mistakes"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+dynamic = ["version"]
+
+[project.urls]
+Homepage = "https://github.com/zip1337/bannerlord-mod-check"
+
+[project.scripts]
+bannerlord-mod-check = "bannerlord_mod_check:main"
+
+[tool.setuptools]
+py-modules = ["bannerlord_mod_check"]
+
+[tool.setuptools.dynamic]
+version = { attr = "bannerlord_mod_check.__version__" }

@@ -1,0 +1,37 @@
+name: Bannerlord Mod Check
+description: Finds packaging mistakes in Mount & Blade II Bannerlord modules before release
+author: zip1337
+branding:
+  icon: shield
+  color: red
+
+inputs:
+  path:
+    description: Module folder, SubModule.xml, or a folder to search
+    default: "."
+  expect-version:
+    description: Fail if the module has another version, for example the release tag
+    default: ""
+  require-binaries:
+    description: Fail if a DLL named in SubModule.xml is missing
+    default: "false"
+  strict:
+    description: Treat warnings as errors
+    default: "false"
+
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        MOD_PATH: ${{ inputs.path }}
+        EXPECT_VERSION: ${{ inputs.expect-version }}
+        REQUIRE_BINARIES: ${{ inputs.require-binaries }}
+        STRICT: ${{ inputs.strict }}
+      run: |
+        args=(--format github)
+        [ -n "$EXPECT_VERSION" ] && args+=(--expect-version "$EXPECT_VERSION")
+        [ "$REQUIRE_BINARIES" = "true" ] && args+=(--require-binaries)
+        [ "$STRICT" = "true" ] && args+=(--strict)
+        python="$(command -v python3 || command -v python)"
+        "$python" "$GITHUB_ACTION_PATH/bannerlord_mod_check.py" "${args[@]}" -- "$MOD_PATH"
